@@ -60,6 +60,16 @@
         let lang = 'en';
         const formData = {};
         const uploadedFiles = {};
+        // Optional per-form text, so a short form (e.g. a phone consultation
+        // request on a landing page) can say what happens next.
+        const customSubmit = { en: container.getAttribute('data-submit-en'), es: container.getAttribute('data-submit-es') };
+        const customSuccess = { en: container.getAttribute('data-success-en'), es: container.getAttribute('data-success-es') };
+        // A field may carry "default" (e.g. a landing page preselects its topic).
+        steps.forEach(function (st) {
+          st.fields.forEach(function (f) {
+            if (f.default !== undefined && formData[f.name] === undefined) formData[f.name] = f.default;
+          });
+        });
         const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 
         function t(obj) {
@@ -295,7 +305,9 @@
             submitBtn.className = 'btn-primary btn-form-submit';
             // Free consultations are only for personal injury and auto accident matters
             const isFreeConsult = /personal injury|auto accident/i.test(formId);
-            if (isFreeConsult) {
+            if (customSubmit[lang] || customSubmit.en) {
+              submitBtn.textContent = customSubmit[lang] || customSubmit.en;
+            } else if (isFreeConsult) {
               submitBtn.textContent = lang === 'en' ? 'Submit Free Consultation Request' : 'Enviar Solicitud de Consulta Gratuita';
             } else {
               submitBtn.textContent = lang === 'en' ? 'Submit Consultation Request' : 'Enviar Solicitud de Consulta';
@@ -440,6 +452,29 @@
         }
 
         function showSuccess() {
+          const custom = customSuccess[lang] || customSuccess.en;
+          if (custom) {
+            // Built with textContent so page text is never treated as HTML.
+            container.innerHTML = '';
+            const box = document.createElement('div');
+            box.className = 'form-success';
+            const icon = document.createElement('div');
+            icon.className = 'success-icon';
+            icon.textContent = '✓';
+            const h = document.createElement('h3');
+            h.textContent = lang === 'en' ? 'Request Received!' : '¡Solicitud Recibida!';
+            const para = document.createElement('p');
+            para.textContent = custom + ' ';
+            const tel = document.createElement('a');
+            tel.href = 'tel:9162306381';
+            tel.textContent = '916-230-6381';
+            para.appendChild(document.createTextNode(lang === 'en' ? 'For anything urgent, call ' : 'Para algo urgente, llame al '));
+            para.appendChild(tel);
+            para.appendChild(document.createTextNode('.'));
+            box.appendChild(icon); box.appendChild(h); box.appendChild(para);
+            container.appendChild(box);
+            return;
+          }
           container.innerHTML = '<div class="form-success">' +
             '<div class="success-icon">✓</div>' +
             '<h3>' + (lang === 'en' ? 'Request Received!' : '¡Solicitud Recibida!') + '</h3>' +

@@ -55,41 +55,42 @@
 }
 </script>
   <style>
-  .estate-page{--ink:#1d2733;--muted:#5b6673;--line:#d9dee4;--bg:#f7f6f3;--card:#ffffff;--brand:#1a2744;--brand-ink:#ffffff}
-  .estate-page{background:var(--bg);color:var(--ink);font:18px/1.6 Georgia,"Times New Roman",serif}
+  .estate-page{--ink:var(--text-900);--muted:var(--text-500);--line:var(--border);--bg:var(--cream);--card:var(--white);--brand:var(--navy);--brand-ink:var(--white)}
+  .estate-page{background:var(--bg);color:var(--ink);font:17px/1.7 var(--sans)}
   .estate-page .est-wrap{max-width:760px;margin:0 auto;padding:32px 16px 64px}
-  .estate-page .est-eyebrow{font:600 13px system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
-  .estate-page h1{font-size:34px;line-height:1.2;font-weight:normal;color:var(--brand);margin:0 0 14px}
-  .estate-page h2{font-size:24px;font-weight:normal;color:var(--brand);margin:40px 0 12px}
-  .estate-page h3{font:600 17px system-ui,-apple-system,"Segoe UI",sans-serif;margin:0 0 4px}
+  .estate-page .est-eyebrow{font:600 13px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+  .estate-page h1{font-family:var(--serif);font-size:34px;line-height:1.2;font-weight:normal;color:var(--brand);margin:0 0 14px}
+  .estate-page h2{font-family:var(--serif);font-size:26px;font-weight:normal;color:var(--brand);margin:40px 0 12px}
+  .estate-page h3{font:600 17px var(--sans);margin:0 0 4px}
   .estate-page p{margin:0 0 14px}
   .estate-page .est-lead{font-size:20px}
   .estate-page .est-cta{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 6px}
-  .estate-page .est-btn{display:inline-block;font:600 16px system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;border-radius:6px;padding:12px 20px}
+  .estate-page .est-btn{display:inline-block;font:600 16px var(--sans);text-decoration:none;border-radius:6px;padding:12px 20px}
   .estate-page .est-btn.est-primary{background:var(--brand);color:var(--brand-ink)}
   .estate-page .est-btn.est-ghost{border:1px solid var(--brand);color:var(--brand);background:var(--card)}
   .estate-page .est-services{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0}
   .estate-page .est-svc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
-  .estate-page .est-svc p{font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);margin:0}
+  .estate-page .est-svc p{font:15px/1.5 var(--sans);color:var(--muted);margin:0}
   .estate-page .est-box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
-  .estate-page ul.est-check{margin:0;padding-left:20px;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+  .estate-page ul.est-check{margin:0;padding-left:20px;font:16px/1.6 var(--sans)}
   .estate-page ul.est-check li{margin-bottom:4px}
   .estate-page details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-bottom:10px}
-  .estate-page summary{cursor:pointer;font:600 17px system-ui,-apple-system,"Segoe UI",sans-serif}
-  .estate-page details p{font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;margin:10px 0 0}
-  .estate-page .est-promo{background:var(--card);border:1px solid var(--brand);border-left:6px solid var(--brand);border-radius:10px;padding:18px 20px;margin:28px 0 4px}
-  .estate-page .est-promo .est-tag{font:600 12px system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--brand);margin:0 0 4px}
+  .estate-page summary{cursor:pointer;font:600 17px var(--sans)}
+  .estate-page details p{font:16px/1.6 var(--sans);margin:10px 0 0}
+  .estate-page .est-promo{background:var(--card);border:1px solid var(--brand);border-left:6px solid var(--gold);border-radius:10px;padding:18px 20px;margin:28px 0 4px}
+  .estate-page .est-promo .est-tag{font:600 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--gold-dim);margin:0 0 4px}
   .estate-page .est-promo h2{margin:0 0 8px;font-size:24px}
-  .estate-page .est-promo .est-price{font:600 20px system-ui,-apple-system,"Segoe UI",sans-serif;margin:0 0 10px}
+  .estate-page .est-promo .est-price{font:600 20px var(--sans);margin:0 0 10px}
   .estate-page .est-promo .est-price s{color:var(--muted);font-weight:400;margin-left:6px}
-  .estate-page .est-promo ul{margin:0 0 12px;padding-left:20px;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-  .estate-page .est-promo .est-fine2{font:13px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);margin:10px 0 0}
+  .estate-page .est-promo ul{margin:0 0 12px;padding-left:20px;font:16px/1.6 var(--sans)}
+  .estate-page .est-promo .est-fine2{font:13px/1.5 var(--sans);color:var(--muted);margin:10px 0 0}
   .estate-page .est-es{border-left:3px solid var(--brand);padding-left:16px}
-  .estate-page .est-fine{font:13px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);margin-top:36px}
+  .estate-page .est-fine{font:13px/1.5 var(--sans);color:var(--muted);margin-top:36px}
   .estate-page a{color:var(--brand)}
   /* Yellow marks text Clifford must confirm before this page goes live. Remove once confirmed. */
   .estate-page .est-ph{background:#fff3c4;color:#5a4500;border-radius:3px;padding:0 4px;font-style:normal}
   .estate-page .est-form-wrap{margin-top:12px}
+  .estate-page .consult-note{font:13px/1.5 var(--sans);color:var(--muted);margin:10px 0 0}
   @media (max-width:600px){.estate-page h1{font-size:28px}.estate-page .est-services{grid-template-columns:1fr}}
   </style>
 </head>
@@ -135,7 +136,7 @@
   <p class="est-lead">Planning ahead protects the people you love. When a loved one has passed, we help your family through the court process with patience and clear answers.</p>
   <p>Attorney Clifford Chigbu helps families in Elk Grove, Sacramento County, and nearby communities put simple, practical plans in place and settle estates. We serve clients in English and Spanish.</p>
   <div class="est-cta">
-    <a class="est-btn est-primary" href="#review-form">Book an annual review</a>
+    <a class="est-btn est-primary" href="#phone-consult">Request a phone consultation</a>
     <a class="est-btn est-ghost" href="tel:+19162306381">Call 916-230-6381</a>
   </div>
 
@@ -143,7 +144,7 @@
   <section class="est-promo" id="annual-review" aria-labelledby="review-heading">
     <p class="est-tag">Annual will &amp; trust review</p>
     <h2 id="review-heading">Keep your plan current with one flat-fee review each year</h2>
-    <p class="est-price">Flat fee: <span class="est-ph">[amount: Clifford to confirm]</span></p>
+    <p class="est-price">One flat fee each year. Clifford's office tells you the fee when they call you back.</p>
     <p>Families change, homes are bought and sold, and California law changes too. A will or trust written years ago may no longer do what you meant it to. Once a year, Clifford sits down with you, reviews your documents, and tells you plainly whether anything should change.</p>
     <ul>
       <li>A meeting with Clifford <span class="est-ph">[in person, by phone, or by video: confirm]</span></li>
@@ -154,7 +155,7 @@
     </ul>
     <p>For anyone who already has a will or trust, <span class="est-ph">[including documents prepared by another attorney or in another state: confirm]</span>.</p>
     <div class="est-cta">
-      <a class="est-btn est-primary" href="#review-form">Book my review</a>
+      <a class="est-btn est-primary" href="#phone-consult">Book my review</a>
       <a class="est-btn est-ghost" href="tel:+19162306381">Call 916-230-6381</a>
     </div>
     <p class="est-fine2">The flat fee covers the review only. If you decide to update or replace a document, we give you a separate fee quote before any work begins. <span class="est-ph">[confirm wording]</span></p>
@@ -172,23 +173,73 @@
 
   <h2>What to bring to your consultation</h2>
   <div class="est-box">
-    <p style="font:600 16px system-ui,-apple-system,'Segoe UI',sans-serif;margin-bottom:8px">For a will or trust</p>
+    <p style="font:600 16px var(--sans);margin-bottom:8px">For a will or trust</p>
     <ul class="est-check">
       <li>Any current will, trust, or power of attorney (copies are fine)</li>
       <li>A simple list of what you own: home, vehicles, bank and retirement accounts, life insurance. Do not write out full account numbers.</li>
       <li>Names of the people you would like to receive property, and to serve as executor, trustee, or guardian</li>
     </ul>
-    <p style="font:600 16px system-ui,-apple-system,'Segoe UI',sans-serif;margin:16px 0 8px">If a loved one has passed</p>
+    <p style="font:600 16px var(--sans);margin:16px 0 8px">If a loved one has passed</p>
     <ul class="est-check">
       <li>A copy of the death certificate</li>
       <li>The will or trust, if there is one. <strong>Bring the original will in person.</strong> Never mail it, and do not write on it.</li>
       <li>A list of property and debts you know about, such as a recent property tax bill or account statements</li>
     </ul>
-    <p style="font:15px system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--muted);margin:14px 0 0">You can also <a href="#review-form">book online below</a>.</p>
+    <p style="font:15px var(--sans);color:var(--muted);margin:14px 0 0">You can also <a href="#review-form">book online below</a>.</p>
   </div>
 
-  <h2 id="review-form">Book a review or request a consultation</h2>
-  <p>Answer a few short questions and Clifford's office will call you to set a time. Please do not include account numbers.</p>
+
+  <h2 id="phone-consult">Request a phone consultation</h2>
+  <p>Leave your name and number, and Clifford will call you back to set a time.</p>
+  <div class="est-form-wrap">
+<div class="intake-form phone-consult"
+  data-form-id="Phone Consultation Request"
+  data-email="chigbulaw@sbcglobal.net"
+  data-submit-en="Request a Phone Consultation"
+  data-submit-es="Solicitar una Consulta por Teléfono"
+  data-success-en="Thank you. Clifford will call you back to set a time for your phone consultation."
+  data-success-es="Gracias. Clifford le devolverá la llamada para fijar la hora de su consulta por teléfono."
+  data-current="0"
+  data-steps='[
+    {
+      "title": {"en": "Request a Phone Consultation", "es": "Solicite una Consulta por Teléfono"},
+      "fields": [
+        {"type": "text", "name": "name", "required": true,
+         "label": {"en": "Your Name", "es": "Su Nombre"},
+         "placeholder": {"en": "Full name", "es": "Nombre completo"}
+        },
+        {"type": "tel", "name": "phone", "required": true,
+         "label": {"en": "Phone Number", "es": "Número de Teléfono"},
+         "placeholder": {"en": "(916) 000-0000", "es": "(916) 000-0000"}
+        },
+        {"type": "email", "name": "email", "required": false,
+         "label": {"en": "Email (optional)", "es": "Correo Electrónico (opcional)"},
+         "placeholder": {"en": "your@email.com", "es": "su@correo.com"}
+        },
+        {"type": "select", "name": "topic", "required": true,
+         "label": {"en": "What is it about?", "es": "¿Sobre qué tema?"},
+         "options": {
+           "en": ["Wills and trusts", "Divorce or family law", "Immigration", "Something else"],
+           "es": ["Testamentos y fideicomisos", "Divorcio o derecho familiar", "Inmigración", "Otro tema"]
+         },
+         "default": "Wills and trusts"
+        },
+        {"type": "select", "name": "best_time", "required": true,
+         "label": {"en": "Best Time to Call", "es": "Mejor Hora para Llamar"},
+         "options": {
+           "en": ["Morning (9am–12pm)", "Afternoon (12pm–5pm)", "Anytime"],
+           "es": ["Mañana (9am–12pm)", "Tarde (12pm–5pm)", "Cualquier hora"]
+         }
+        }
+      ]
+    }
+  ]'>
+</div>
+<p class="consult-note">Sending this form does not create an attorney-client relationship. Please don't include private details; Clifford will go over your situation on the call.</p>
+  </div>
+
+  <h2 id="review-form">Prefer to tell us more first?</h2>
+  <p>Answer a few short questions about your plan and Clifford's office will call you to set a time. Please do not include account numbers.</p>
   <div class="est-form-wrap">
       <div class="intake-form"
         data-form-id="Estate Planning Intake"
@@ -294,8 +345,8 @@
   <h2 lang="es">Información en español</h2>
   <div class="est-es" lang="es">
     <p>Ayudamos a familias de Elk Grove y del condado de Sacramento con testamentos, fideicomisos en vida, poderes notariales, directivas de atención médica y sucesiones (probate). Si falleció un ser querido, le explicamos el proceso con paciencia y claridad.</p>
-    <p>También ofrecemos una <strong>revisión anual de su testamento o fideicomiso</strong> por una tarifa fija <span class="est-ph">[monto: Clifford confirma]</span>, para asegurarnos de que su plan siga al día.</p>
-    <p><a class="est-btn est-primary" href="#review-form">Solicite una consulta</a> o llame al <a href="tel:+19162306381">916-230-6381</a>.</p>
+    <p>También ofrecemos una <strong>revisión anual de su testamento o fideicomiso</strong> por una tarifa fija, para asegurarnos de que su plan siga al día.</p>
+    <p><a class="est-btn est-primary" href="#phone-consult">Solicite una consulta</a> o llame al <a href="tel:+19162306381">916-230-6381</a>.</p>
   </div>
 
   <p class="est-fine">This page gives general information, not legal advice for your situation. Reading it or contacting us does not create an attorney-client relationship. Chigbu Law, 4815 Laguna Park Drive, Suite C, Elk Grove, CA 95758 · 916-230-6381 · Monday to Friday, 9 am to 5 pm, weekends by appointment.</p>

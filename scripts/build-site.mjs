@@ -37,4 +37,30 @@ let n = 0;
     }
   }
 })(root);
+
+// Two posts are on the live site but were never saved to GitHub. Copy them from the
+// live site so this upload doesn't remove them. Each must show its own title, so a
+// fallback homepage never gets saved in their place. Save them to blog/ in the repo
+// when you can, and this step skips them.
+const LIVE_ONLY = [
+  ["blog/holiday-parenting-schedules-thanksgiving-new-year.html", "Holiday Parenting Schedules"],
+  ["blog/nigerian-immigration-update-sacramento-2026.html", "Nigerian Families and U.S. Immigration"],
+];
+for (const [rel, title] of LIVE_ONLY) {
+  const dest = path.join(out, rel);
+  if (fs.existsSync(dest)) continue;
+  let html = "";
+  try {
+    const res = await fetch("https://chigbulaws.com/" + rel);
+    if (res.ok) html = await res.text();
+  } catch {}
+  if (!html.includes(title)) {
+    console.error(`Stopped: could not copy ${rel} from the live site. Don't upload until it's in blog/.`);
+    process.exit(1);
+  }
+  fs.mkdirSync(path.dirname(dest), { recursive: true });
+  fs.writeFileSync(dest, html);
+  n++;
+  console.log(`Kept from the live site: ${rel}`);
+}
 console.log(`Site files ready in dist/ (${n} files)`);

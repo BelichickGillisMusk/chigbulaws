@@ -50,7 +50,12 @@
         const steps = JSON.parse(container.getAttribute('data-steps'));
         const formId = container.getAttribute('data-form-id') || 'Intake';
         const formspreeId = container.getAttribute('data-formspree') || '';
-        const formsubmitEmail = container.getAttribute('data-email') || 'chigbulaw@sbcglobal.net';
+        // Only accept a plain email address from data-email, and encode it,
+        // so page text can never turn into a script or a different URL.
+        const rawEmail = (container.getAttribute('data-email') || '').trim();
+        const formsubmitEmail = encodeURIComponent(
+          /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(rawEmail) ? rawEmail : 'chigbulaw@sbcglobal.net'
+        ).replace('%40', '@');
         let currentStep = 0;
         let lang = 'en';
         const formData = {};

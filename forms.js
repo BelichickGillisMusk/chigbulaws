@@ -55,6 +55,7 @@
         let lang = 'en';
         const formData = {};
         const uploadedFiles = {};
+        const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 
         function t(obj) {
           if (typeof obj === 'string') return obj;
@@ -149,7 +150,7 @@
 
               const dropZone = document.createElement('div');
               dropZone.className = 'file-drop-zone';
-              dropZone.innerHTML = '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><p>' + (lang === 'en' ? 'Click to upload or drag & drop' : 'Haga clic para subir o arrastre') + '</p><small>' + (lang === 'en' ? 'PDF, JPG, PNG — max 10MB each' : 'PDF, JPG, PNG — máx 10MB cada uno') + '</small>';
+              dropZone.innerHTML = '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><p>' + (lang === 'en' ? 'Click to upload or drag & drop' : 'Haga clic para subir o arrastre') + '</p><small>' + (lang === 'en' ? 'PDF, JPG, PNG, Word — up to 10 MB total' : 'PDF, JPG, PNG, Word — hasta 10 MB en total') + '</small>';
 
               const fileInput = document.createElement('input');
               fileInput.type = 'file';
@@ -160,24 +161,31 @@
               const fileNames = document.createElement('div');
               fileNames.className = 'file-names';
 
-              if (uploadedFiles[field.name]) {
-                uploadedFiles[field.name].forEach(function (name) {
+              function showFileTags() {
+                fileNames.innerHTML = '';
+                (uploadedFiles[field.name] || []).forEach(function (f) {
                   const tag = document.createElement('span');
                   tag.className = 'file-tag';
-                  tag.textContent = name;
+                  tag.textContent = f.name;
                   fileNames.appendChild(tag);
                 });
               }
+              showFileTags();
 
+              // Keep the real File objects (not just names) so they survive
+              // Back/Continue and the language toggle, and are sent on submit.
               fileInput.onchange = function () {
-                uploadedFiles[field.name] = Array.from(this.files).map(function (f) { return f.name; });
-                fileNames.innerHTML = '';
-                uploadedFiles[field.name].forEach(function (name) {
-                  const tag = document.createElement('span');
-                  tag.className = 'file-tag';
-                  tag.textContent = name;
-                  fileNames.appendChild(tag);
-                });
+                const picked = Array.from(this.files || []);
+                const total = picked.reduce(function (sum, f) { return sum + f.size; }, 0);
+                if (total > MAX_UPLOAD_BYTES) {
+                  showError(lang === 'en'
+                    ? 'Files are too large. Please keep uploads under 10 MB total, or bring them to your consultation.'
+                    : 'Los archivos son demasiado grandes. Mantenga el total por debajo de 10 MB, o tráigalos a su consulta.');
+                  this.value = '';
+                  return;
+                }
+                uploadedFiles[field.name] = picked;
+                showFileTags();
               };
 
               dropZone.onclick = function () { fileInput.click(); };
@@ -187,7 +195,7 @@
                 e.preventDefault();
                 dropZone.style.borderColor = '';
                 fileInput.files = e.dataTransfer.files;
-                fileInput.onchange();
+                fileInput.onchange.call(fileInput);
               };
 
               group.appendChild(dropZone);
@@ -339,23 +347,91 @@
             form_type: formId
           });
 
-          // Submit to FormSubmit.co — delivers directly to chigbulaw@sbcglobal.net
-          const endpoint = 'https://formsubmit.co/' + formsubmitEmail;
-          const formBody = new FormData();
-          Object.entries(payload).forEach(function (kv) {
-            const val = Array.isArray(kv[1]) ? kv[1].join(', ') : (kv[1] || '');
-            formBody.append(kv[0], val);
+          const files = [];
+          Object.keys(uploadedFiles).forEach(function (k) {
+            (uploadedFiles[k] || []).forEach(function (f) { files.push(f); });
           });
-          formBody.append('_captcha', 'false');
+
+          if (files.length) {
+            submitWithFiles(payload, files);
+          } else {
+            submitAjax(payload);
+          }
+        }
+
+        // No attachments: FormSubmit's AJAX endpoint returns JSON, so we can
+        // show the thank-you message in place. (The plain endpoint redirects
+        // to an HTML page, which fetch() cannot read, so it was unreliable.)
+        function submitAjax(payload) {
+          const endpoint = 'https://formsubmit.co/ajax/' + formsubmitEmail;
+          const body = {};
+          Object.entries(payload).forEach(function (kv) {
+            body[kv[0]] = Array.isArray(kv[1]) ? kv[1].join(', ') : (kv[1] || '');
+          });
+          body._captcha = 'false';
+          body._template = 'table';
 
           fetch(endpoint, {
             method: 'POST',
-            body: formBody,
-            headers: { 'Accept': 'application/json' }
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(body)
           }).then(function (r) {
-            if (r.ok) { showSuccess(); }
-            else { showFallback(); }
+            return r.json().catch(function () { return {}; }).then(function (j) {
+              const ok = r.ok && (j.success === true || j.success === 'true');
+              if (ok) { showSuccess(); } else { showFallback(); }
+            });
           }).catch(function () { showFallback(); });
+        }
+
+        // With attachments: FormSubmit only takes files from a normal
+        // multipart form post, so build a real <form>, put the files in it,
+        // and submit it. FormSubmit then sends the visitor to /thank-you.html.
+        function submitWithFiles(payload, files) {
+          const form = document.createElement('form');
+          form.method = 'POST';
+          form.action = 'https://formsubmit.co/' + formsubmitEmail;
+          form.enctype = 'multipart/form-data';
+          form.style.display = 'none';
+
+          function hidden(name, value) {
+            const i = document.createElement('input');
+            i.type = 'hidden';
+            i.name = name;
+            i.value = value;
+            form.appendChild(i);
+          }
+          Object.entries(payload).forEach(function (kv) {
+            hidden(kv[0], Array.isArray(kv[1]) ? kv[1].join(', ') : (kv[1] || ''));
+          });
+          hidden('_captcha', 'false');
+          hidden('_template', 'table');
+          hidden('_next', window.location.origin + '/thank-you.html' + (lang === 'es' ? '?lang=es' : ''));
+
+          let attached = false;
+          try {
+            files.forEach(function (f, i) {
+              const dt = new DataTransfer();
+              dt.items.add(f);
+              const fi = document.createElement('input');
+              fi.type = 'file';
+              fi.name = i === 0 ? 'attachment' : 'attachment_' + (i + 1);
+              fi.files = dt.files;
+              form.appendChild(fi);
+            });
+            attached = true;
+          } catch (e) {
+            attached = false;
+          }
+
+          if (!attached) {
+            // Very old browser: send the answers without the files and say so.
+            payload.attachments_note = 'Visitor tried to attach ' + files.length + ' file(s) but their browser could not send them.';
+            submitAjax(payload);
+            return;
+          }
+
+          document.body.appendChild(form);
+          form.submit();
         }
 
         function showSuccess() {

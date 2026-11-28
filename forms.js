@@ -55,7 +55,7 @@
         const rawEmail = (container.getAttribute('data-email') || '').trim();
         const formsubmitEmail = encodeURIComponent(
           /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(rawEmail) ? rawEmail : 'chigbulaw@sbcglobal.net'
-        ).replace('%40', '@');
+        ).replace(/%40/g, '@');
         let currentStep = 0;
         let lang = 'en';
         const formData = {};

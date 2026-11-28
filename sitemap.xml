@@ -71,12 +71,18 @@
   <!-- ── BLOG INDEX ─────────────────────────────────────────── -->
   <url>
     <loc>https://chigbulaws.com/blog/</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <!-- ── BLOG POSTS ─────────────────────────────────────────── -->
+  <url>
+    <loc>https://chigbulaws.com/blog/2027-law-changes.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <url>
     <loc>https://chigbulaws.com/blog/back-to-school-custody-elk-grove.html</loc>
     <lastmod>2026-08-08</lastmod>
@@ -91,7 +97,7 @@
   </url>
   <url>
     <loc>https://chigbulaws.com/blog/2026-new-laws.html</loc>
-    <lastmod>2026-03-28</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -103,37 +109,37 @@
   </url>
   <url>
     <loc>https://chigbulaws.com/blog/divorce-sacramento.html</loc>
-    <lastmod>2025-10-18</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://chigbulaws.com/blog/immigrant-immigration-law.html</loc>
-    <lastmod>2025-09-06</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://chigbulaws.com/blog/california-family-law-basics.html</loc>
-    <lastmod>2025-08-28</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://chigbulaws.com/blog/business-legal-requirements-sacramento.html</loc>
-    <lastmod>2025-08-28</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://chigbulaws.com/blog/car-accident-elk-grove.html</loc>
-    <lastmod>2025-08-26</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://chigbulaws.com/blog/immigration-changes-2025.html</loc>
-    <lastmod>2025-08-26</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

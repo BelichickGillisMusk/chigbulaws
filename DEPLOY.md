@@ -35,7 +35,7 @@ Use this only after Clifford has approved the wording. From a Mac signed in to t
 1. Get a clean copy of the approved branch: `git clone https://github.com/BelichickGillisMusk/chigbulaws.git`, then `git checkout <approved branch>`.
 2. Make sure there is no catch-all line in `_redirects` (this repo has none).
 3. `npx wrangler login` (opens the browser; the account owner signs in).
-4. `npx wrangler pages deploy . --project-name=<the Pages project that holds chigbulaws.com> --branch=<that project's production branch>`
+4. `npx wrangler pages project list` shows which project lists `chigbulaws.com` under its domains. Then `node scripts/build-site.mjs` (copies only the public files into `dist/`) and `npx wrangler pages deploy dist --project-name=<that project> --branch=<its production branch>`. Never upload the repo root: it would publish internal docs and the Squarespace export.
    - If wrangler says the project is Git-connected and can't take direct uploads, stop: the domain's project builds from GitHub, and the fix is to set its production branch to `master` instead.
 5. Check live: `/forms.js` is JavaScript, `/estate-planning.html` and `/thank-you.html` load, and a made-up path shows the 404 page, not the homepage.
 

@@ -1,47 +1,67 @@
 # How chigbulaws.com gets deployed
 
-Checked on 2026-11-28. Keep this file current whenever the deploy setup changes.
+Keep this file current whenever the deploy setup changes.
 
-## The one production path
+## What actually happens today (checked 2026-11-28)
 
-| Piece | Value |
-|---|---|
-| Repo and branch | `BelichickGillisMusk/chigbulaws`, branch `master` |
-| Build step | None. It's a plain static site; the repo root is the site. |
-| What gets uploaded | Everything in the repo root except what `.assetsignore` lists |
-| Cloudflare target | Worker **`chigbulaws`** (Workers Static Assets), config in `wrangler.toml` |
-| What triggers a deploy | A push or merge to `master` runs `.github/workflows/deploy-worker.yml`, which runs `npx wrangler deploy` |
-| Manual deploy | GitHub > Actions > "Deploy chigbulaws to Cloudflare Workers" > Run workflow |
-| Routing | `html_handling = "auto-trailing-slash"`: `/about` serves `about.html`, `/about.html` redirects to `/about`, `/blog/` serves `blog/index.html` |
-| Missing pages | `not_found_handling = "404-page"` serves `404.html` with a real 404 status |
-| Old Squarespace links | `_redirects` (clean-URL targets) |
+There are **two separate paths**, and only one of them reaches chigbulaws.com.
 
-The two Cloudflare **Pages** workflows (`deploy.yml`, `deploy-cloudflare.yml`) are manual-only fallbacks. Don't use them for production.
+### Path A: GitHub to Cloudflare (works, but does NOT reach the live domain)
 
-## Why merged changes weren't reaching the live site (found 2026-11-28)
+Cloudflare's own Git integration builds every push to every branch of `BelichickGillisMusk/chigbulaws` into three targets. All three built `master` successfully on 2026-11-26:
 
-1. **Every GitHub deploy failed.** All three deploy workflows failed on the Nov 26 push of PR #36 (and on earlier pushes), because the repo has no `CLOUDFLARE_API_TOKEN` secret and no `CLOUDFLARE_ACCOUNT_ID` variable or secret. `deploy.yml` also points at `cloudflare/pages-action`, which GitHub can no longer find. So nothing merged on GitHub was ever deployed by GitHub.
-2. **The live site is an older upload made outside GitHub.** In late November chigbulaws.com was missing `forms.js`, `404.html` and `estate-planning.html`, and it served the homepage for any unknown path. That matches neither `master` nor this Worker config. A Cloudflare **Pages** project serves the homepage for unknown paths when it has no `404.html`, so the live site is most likely an earlier direct upload (wrangler or the dashboard) to a Pages project, left over from the move off Squarespace.
-3. **Path setting.** `wrangler.toml` had `html_handling = "none"`, which serves exact file paths only. `_redirects` sends old Squarespace URLs to clean paths like `/about`, so with `none` those redirects would land on the 404 page. Changed to the default `auto-trailing-slash` (2026-11-28).
+| Target | Kind | What it serves |
+|---|---|---|
+| `chigbulaws` | Worker (Workers Builds, `wrangler.toml`) | Current `master` at its workers.dev address |
+| `bgchigbulaws` | Worker (Workers Builds) | Same as above; purpose unknown, likely a duplicate |
+| `chigbulaws1` | Pages project (Git-connected) | Branch previews work; its production address still serves an old copy, so its production branch is not `master` or production deploys are paused |
 
-## One-time fix (account owner, in the dashboards)
+Pull requests also get preview links from all three (posted as bot comments on the PR).
 
-1. **Cloudflare:** My Profile > API Tokens > Create Token > "Edit Cloudflare Workers" template, limited to the account that owns chigbulaws.com.
-2. **GitHub:** repo Settings > Secrets and variables > Actions:
-   - Secret `CLOUDFLARE_API_TOKEN` = that token
-   - Variable `CLOUDFLARE_ACCOUNT_ID` = the account ID already in `wrangler.toml`
-3. **Cloudflare:** Workers & Pages. Find which project currently holds the custom domain `chigbulaws.com` (and `www`). Move the domain to the Worker `chigbulaws` (Settings > Domains & Routes), and remove it from any old Pages project. Also check what the Worker `bgchigbulaws` is for.
-4. **Cloudflare DNS:** confirm no records still point at Squarespace.
-5. **GitHub:** Actions > "Deploy chigbulaws to Cloudflare Workers" > Run workflow.
-6. **Check live:** `/forms.js` returns JavaScript, `/estate-planning` loads, `/thank-you` loads, and a made-up path shows the 404 page.
+The GitHub Actions workflows (`deploy-worker.yml`, `deploy-cloudflare.yml`, `deploy.yml`) fail because the repo has no `CLOUDFLARE_API_TOKEN`. They are redundant with the Git integration above, so those failures don't block anything. The two Pages workflows are now manual-only.
+
+### Path B: what chigbulaws.com is actually serving
+
+chigbulaws.com is **not** serving any build from this repo. On 2026-11-28 it had `llms.txt`, `robots.txt` (plain, no AI-bot rules), `sitemap.xml`, `style.css`, `forms.css`, `main.js` and an August-2026 homepage, but `/forms.js`, `/favicon.svg`, `/404.html`, `/estate-planning.html` and any made-up path all returned the homepage with status 200. Every branch in this repo has `forms.js`, so the live copy was uploaded from somewhere else.
+
+Best evidence for how: the last update (Nov 19 to 26, 2026) was prepared with Claude as a kit run on Bryan's Mac, which deploys a local site folder with `npx wrangler pages deploy` (a direct upload to a Pages project), or `git push` if that folder is a git repo. That local folder appears to have a catch-all line in `_redirects` (`/* /index.html 200`), which is why every missing file shows the homepage. This repo's `_redirects` has no catch-all.
+
+Not yet confirmed: which Pages project holds the custom domain, and whether its current production deployment says "Direct upload" or names a branch. Check in Cloudflare: Workers & Pages > each Pages project > Custom domains, then its Deployments tab.
+
+## Publishing the same way as last time (direct upload from a Mac)
+
+Use this only after Clifford has approved the wording. From a Mac signed in to the Cloudflare account that owns chigbulaws.com:
+
+1. Get a clean copy of the approved branch: `git clone https://github.com/BelichickGillisMusk/chigbulaws.git`, then `git checkout <approved branch>`.
+2. Make sure there is no catch-all line in `_redirects` (this repo has none).
+3. `npx wrangler login` (opens the browser; the account owner signs in).
+4. `npx wrangler pages deploy . --project-name=<the Pages project that holds chigbulaws.com> --branch=<that project's production branch>`
+   - If wrangler says the project is Git-connected and can't take direct uploads, stop: the domain's project builds from GitHub, and the fix is to set its production branch to `master` instead.
+5. Check live: `/forms.js` is JavaScript, `/estate-planning.html` and `/thank-you.html` load, and a made-up path shows the 404 page, not the homepage.
+
+Rollback: the project's Deployments tab keeps the previous deployment; "Rollback to this deployment" restores it.
+
+## Recommended long-term fix (one setting, no upload)
+
+Pick one place for the domain so GitHub merges go live by themselves:
+- Move `chigbulaws.com` and `www` to the Worker `chigbulaws` (Settings > Domains & Routes), or
+- set the Pages project's production branch to `master`.
+
+Then remove the domain from the other project and delete whichever of `bgchigbulaws` / `chigbulaws1` is unused. Check DNS for leftover Squarespace records.
+
+## Config notes
+
+- No build step. The repo root is the site, minus what `.assetsignore` lists.
+- Worker routing uses `html_handling = "auto-trailing-slash"`: `/about` serves `about.html`. `_redirects` targets clean URLs and relies on this. Don't switch to `"none"`.
+- Missing pages: `not_found_handling = "404-page"` serves `404.html` with a real 404 status.
+- R2 is not enabled on the account, so `src/index.ts` (an R2-serving Worker) and `scripts/sync-r2.mjs` are dead code. `scripts/deploy-production.sh` names a Worker (`silverback-google`) that no longer exists.
 
 ## Rules
 
-- Deploy only by merging to `master`. No direct uploads, no new Pages projects, no second Worker.
+- Until the domain is moved, merging to `master` does not change the live site. Publish only with the account owner's go-ahead, by the steps above. No new Pages projects, no new Workers.
 - Never commit tokens or secrets. The account ID in `wrangler.toml` is not a secret.
 - New repo files that are not part of the site go in `.assetsignore`, or they become public.
 - Link to pages with `.html` or clean paths. Both work; clean paths are canonical.
-- `src/index.ts` (an R2-serving Worker) is **not** used. `wrangler.toml` has no `main`, so production is assets-only.
 
 ## Intake forms
 

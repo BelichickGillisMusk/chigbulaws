@@ -1,0 +1,51 @@
+<!--
+  Reusable "Request a phone consultation" form.
+  Paste this block into any page that already loads /forms.css and /forms.js.
+  To preselect a topic on a landing page, change the "default" value below to
+  one of the English topic options exactly as written.
+  Wording must be approved by Clifford (CA Rules 7.1 to 7.5). Don't call it free.
+-->
+<div class="intake-form phone-consult"
+  data-form-id="Phone Consultation Request"
+  data-email="chigbulaw@sbcglobal.net"
+  data-submit-en="Request a Phone Consultation"
+  data-submit-es="Solicitar una Consulta por Teléfono"
+  data-success-en="Thank you. Clifford will call you back to set a time for your phone consultation."
+  data-success-es="Gracias. Clifford le devolverá la llamada para fijar la hora de su consulta por teléfono."
+  data-current="0"
+  data-steps='[
+    {
+      "title": {"en": "Request a Phone Consultation", "es": "Solicite una Consulta por Teléfono"},
+      "fields": [
+        {"type": "text", "name": "name", "required": true,
+         "label": {"en": "Your Name", "es": "Su Nombre"},
+         "placeholder": {"en": "Full name", "es": "Nombre completo"}
+        },
+        {"type": "tel", "name": "phone", "required": true,
+         "label": {"en": "Phone Number", "es": "Número de Teléfono"},
+         "placeholder": {"en": "(916) 000-0000", "es": "(916) 000-0000"}
+        },
+        {"type": "email", "name": "email", "required": false,
+         "label": {"en": "Email (optional)", "es": "Correo Electrónico (opcional)"},
+         "placeholder": {"en": "your@email.com", "es": "su@correo.com"}
+        },
+        {"type": "select", "name": "topic", "required": true,
+         "label": {"en": "What is it about?", "es": "¿Sobre qué tema?"},
+         "options": {
+           "en": ["Wills and trusts", "Divorce or family law", "Immigration", "Something else"],
+           "es": ["Testamentos y fideicomisos", "Divorcio o derecho familiar", "Inmigración", "Otro tema"]
+         },
+         "default": "Wills and trusts"
+        },
+        {"type": "select", "name": "best_time", "required": true,
+         "label": {"en": "Best Time to Call", "es": "Mejor Hora para Llamar"},
+         "options": {
+           "en": ["Morning (9am–12pm)", "Afternoon (12pm–5pm)", "Anytime"],
+           "es": ["Mañana (9am–12pm)", "Tarde (12pm–5pm)", "Cualquier hora"]
+         }
+        }
+      ]
+    }
+  ]'>
+</div>
+<p class="consult-note">Sending this form does not create an attorney-client relationship. Please don't include private details; Clifford will go over your situation on the call.</p>

@@ -10,6 +10,8 @@ on:
       - "README.md"
       - "AGENTS.md"
       - "DEPLOYMENT.md"
+      - "DEPLOY.md"
+      - ".github/copilot-instructions.md"
       - "GO-LIVE.md"
       - "GO_LIVE.md"
   workflow_dispatch:

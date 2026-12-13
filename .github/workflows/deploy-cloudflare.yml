@@ -1,10 +1,7 @@
 name: Deploy to Cloudflare Pages
 
 on:
-  push:
-    branches:
-      - master
-      - main
+  # Manual only. Production deploys come from deploy-worker.yml (Worker "chigbulaws").
   workflow_dispatch:
 # Pages deploy is fallback/preview only — production uses Worker chigbulaws + R2 (see deploy-worker.yml).
 

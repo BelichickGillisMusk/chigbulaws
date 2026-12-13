@@ -9,7 +9,7 @@ Protect and grow `chigbulaws.com` content quality: one useful monthly blog, corr
 ## Hard rules
 1. Never invent reviews, ratings, awards, case results, credentials, or locations.
 2. Keep NAP exact: Clifford Chigbu Attorney at Law · 4815 Laguna Park Dr, Suite C, Elk Grove, CA 95758 · 916-230-6381.
-3. Intake emails: chigbulaw@sbcglobal.net AND fsu9913@gmail.com.
+3. Intake emails: chigbulaw@sbcglobal.net only (no vendor copies; Rule 1.18).
 4. Read root `.cursorrules` before every change. Bryan must approve deploys.
 5. Do not add `review` / `aggregateRating` JSON-LD unless Clifford provides a verified third-party source.
 6. Voice: third-person firm news for recognition posts; educational, non-advice tone for legal explainers.

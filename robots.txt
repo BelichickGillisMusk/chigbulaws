@@ -1,38 +1,13 @@
-User-agent: *
-Allow: /
-
-# Block admin / system / build paths
-Disallow: /_redirects
-Disallow: /wrangler.toml
-Disallow: /package.json
-Disallow: /package-lock.json
-Disallow: /.github/
-Disallow: /node_modules/
-
-# AI assistants and AI search are welcome, so they can read the firm's
-# facts correctly (ChatGPT, Claude, Perplexity, Gemini, Apple).
-User-agent: GPTBot
-Allow: /
-
+# AI search and answer tools are welcome to read this site.
 User-agent: OAI-SearchBot
-Allow: /
-
 User-agent: ChatGPT-User
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
 User-agent: Claude-SearchBot
-Allow: /
-
+User-agent: Claude-User
 User-agent: PerplexityBot
+User-agent: Perplexity-User
 Allow: /
 
-User-agent: Google-Extended
-Allow: /
-
-User-agent: Applebot-Extended
+User-agent: *
 Allow: /
 
 Sitemap: https://chigbulaws.com/sitemap.xml

@@ -6,5 +6,7 @@ compatibility_date = "2026-05-25"
 [assets]
 directory = "."
 not_found_handling = "404-page"
-# Serve paths as requested; do not invent .html ↔ clean loops.
-html_handling = "none"
+# Default Workers behaviour: /about serves about.html, /blog/ serves blog/index.html,
+# and /about.html redirects to /about. _redirects targets clean URLs and relies on this.
+# ("none" served only exact file paths, so redirects to /about and similar hit the 404 page.)
+html_handling = "auto-trailing-slash"

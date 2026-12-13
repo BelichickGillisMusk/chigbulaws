@@ -1,108 +1,36 @@
-/* ── COOKIE BANNER ─────────────────────────────────── */
-function closeCookies() {
-  const banner = document.getElementById('cookie-banner');
-  if (!banner) return;
-  banner.style.transition = 'opacity .3s ease, transform .3s ease';
-  banner.style.opacity = '0';
-  banner.style.transform = 'translateY(100%)';
-  setTimeout(() => banner.remove(), 320);
-}
-
-/* ── MOBILE NAV ────────────────────────────────────── */
-function toggleMenu() {
-  const links = document.querySelector('.nav-links');
-  const btn   = document.querySelector('.hamburger');
-  if (!links) return;
-  const open = links.classList.toggle('open');
-  btn.setAttribute('aria-expanded', open);
-  // Animate hamburger → X
-  const spans = btn.querySelectorAll('span');
-  if (open) {
-    spans[0].style.transform = 'translateY(7px) rotate(45deg)';
-    spans[1].style.opacity   = '0';
-    spans[2].style.transform = 'translateY(-7px) rotate(-45deg)';
-  } else {
-    spans.forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
-  }
-}
-
-/* Close menu on outside click */
-document.addEventListener('click', (e) => {
-  const nav = document.querySelector('.nav-inner');
-  if (nav && !nav.contains(e.target)) {
-    const links = document.querySelector('.nav-links');
-    const btn   = document.querySelector('.hamburger');
-    if (links && links.classList.contains('open')) {
-      links.classList.remove('open');
-      btn.setAttribute('aria-expanded', 'false');
-      const spans = btn.querySelectorAll('span');
-      spans.forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+(function () {
+  document.addEventListener("click", function (event) {
+    var button = event.target.closest(".post-share-copy");
+    if (!button) return;
+    var url = location.href.split("#")[0];
+    var done = function () {
+      button.textContent = "Copied";
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done).catch(function () {
+        window.prompt("Copy link", url);
+      });
+      return;
     }
-  }
-});
-
-/* ── NAVBAR SCROLL SHADOW ──────────────────────────── */
-const navbar = document.getElementById('navbar');
-if (navbar) {
-  const onScroll = () => {
-    navbar.classList.toggle('scrolled', window.scrollY > 12);
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-}
-
-/* ── SMOOTH SCROLL ANCHORS ─────────────────────────── */
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-  a.addEventListener('click', e => {
-    const target = document.querySelector(a.getAttribute('href'));
-    if (target) {
-      e.preventDefault();
-      const offset = 80; // navbar height
-      const top = target.getBoundingClientRect().top + window.scrollY - offset;
-      window.scrollTo({ top, behavior: 'smooth' });
-    }
+    window.prompt("Copy link", url);
   });
-});
+})();
 
-/* ── INTERSECTION OBSERVER — stagger cards ─────────── */
-if ('IntersectionObserver' in window) {
-  const cards = document.querySelectorAll('.svc-card, .tcard, .blog-card');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
-      if (entry.isIntersecting) {
-        entry.target.style.animationDelay = `${(i % 4) * 80}ms`;
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1 });
-  cards.forEach(c => io.observe(c));
-}
+window.toggleMenu = function () {
+  var links = document.querySelector(".nav-links");
+  var button = document.querySelector(".hamburger");
+  if (!links) return;
+  var open = links.classList.toggle("open");
+  if (button) button.setAttribute("aria-expanded", open ? "true" : "false");
+};
 
-/* ── 2026 SITE MAINTENANCE UPDATES ─────────────────── */
-(() => {
-  // Clifford received the BusinessRate recognition again for 2026.
-  const awardYear = document.querySelector('.badge-year');
-  if (awardYear) awardYear.textContent = '2026';
-
-  const awardReviewDate = document.querySelector('.g-reviews');
-  if (awardReviewDate) awardReviewDate.innerHTML = 'Reviews &nbsp;·&nbsp; 2026';
-
-  // Keep the copyright current and add a discreet marketing credit.
-  const footerBottom = document.querySelector('.footer-bottom');
-  if (footerBottom) {
-    const copyright = footerBottom.querySelector('p');
-    if (copyright) {
-      copyright.textContent = '© 2026 Clifford Chigbu Attorney at Law. All rights reserved.';
-    }
-
-    if (!footerBottom.querySelector('.mlb-credit')) {
-      const credit = document.createElement('p');
-      credit.className = 'mlb-credit';
-      credit.innerHTML = 'Site design and marketing by <a href="https://mlbmarketingllc.com" target="_blank" rel="noopener noreferrer">MLB Marketing LLC</a>.';
-      credit.style.fontSize = '0.82rem';
-      credit.style.opacity = '0.72';
-      credit.style.marginTop = '8px';
-      footerBottom.appendChild(credit);
-    }
-  }
+// Cookie notice: close it and remember the choice on this device.
+(function () {
+  var KEY = 'cookie-notice-closed';
+  function hide() { var b = document.getElementById('cookie-banner'); if (b) b.remove(); }
+  window.closeCookies = function () {
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    hide();
+  };
+  try { if (localStorage.getItem(KEY) === '1') hide(); } catch (e) {}
 })();

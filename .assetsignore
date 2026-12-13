@@ -19,3 +19,14 @@ GO-LIVE.md
 GO_LIVE.md
 Squarespace-Chigbu*.xml
 *.ts
+DEPLOY.md
+snippets/
+MONTHLY-CONTENT.md
+SEO-AGENT.md
+agents/
+backlinks/
+dist/
+.cursorrules
+.nvmrc
+.dev.vars
+.env

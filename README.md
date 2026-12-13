@@ -11,7 +11,7 @@
 - **Name:** Clifford Chigbu, Attorney at Law
 - **Phone:** 916-230-6381 (use `tel:9162306381`)
 - **Email:** chigbulaw@sbcglobal.net (use `mailto:chigbulaw@sbcglobal.net`)
-- **Contact form sends to:** chigbulaw@sbcglobal.net (primary) + fsu9913@gmail.com (backup)
+- **Contact form sends to:** chigbulaw@sbcglobal.net only. No copy to Bryan or any vendor: inquiries are confidential to the firm (Rule 1.18).
 - **Address:** 4815 Laguna Park Dr, Suite C, Elk Grove, CA 95758
 - **Website:** https://chigbulaws.com
 - **Google Business Profile:** https://share.google/SVzBMps2zWv25qirL

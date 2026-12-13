@@ -195,11 +195,21 @@
               sel.appendChild(blank);
 
               const opts = t(field.options);
-              opts.forEach(function (opt) {
+              // Keep a choice (or a page's default) selected when the visitor
+              // switches language: match it by position in either language.
+              let selIdx = opts.indexOf(formData[field.name]);
+              if (selIdx < 0 && field.options && !Array.isArray(field.options) && typeof field.options === 'object') {
+                Object.keys(field.options).forEach(function (k) {
+                  const i = (field.options[k] || []).indexOf(formData[field.name]);
+                  if (selIdx < 0 && i >= 0) selIdx = i;
+                });
+              }
+              if (selIdx >= 0 && selIdx < opts.length) formData[field.name] = opts[selIdx];
+              opts.forEach(function (opt, i) {
                 const o = document.createElement('option');
                 o.value = opt;
                 o.textContent = opt;
-                if (formData[field.name] === opt) o.selected = true;
+                if (i === selIdx) o.selected = true;
                 sel.appendChild(o);
               });
               sel.onchange = function () { formData[field.name] = this.value; };
@@ -334,7 +344,7 @@
           });
 
           if (files.length) {
-            submitWithFiles(payload, files);
+            submitWithFiles(payload, files, btn);
           } else {
             submitAjax(payload);
           }
@@ -367,7 +377,7 @@
         // With attachments: FormSubmit only takes files from a normal
         // multipart form post, so build a real <form>, put the files in it,
         // and submit it. FormSubmit then sends the visitor to /thank-you.html.
-        function submitWithFiles(payload, files) {
+        function submitWithFiles(payload, files, btn) {
           const form = document.createElement('form');
           form.method = 'POST';
           form.action = 'https://formsubmit.co/' + formsubmitEmail;
@@ -405,9 +415,24 @@
           }
 
           if (!attached) {
-            // Very old browser: send the answers without the files and say so.
-            payload.attachments_note = 'Visitor tried to attach ' + files.length + ' file(s) but their browser could not send them.';
-            submitAjax(payload);
+            // This browser can't send the files. Don't send without them or
+            // claim they arrived: stop, and tell the visitor what to do.
+            // Drop the files so Try Again sends only the answers, as the message says.
+            Object.keys(uploadedFiles).forEach(function (k) { uploadedFiles[k] = []; });
+            if (btn) {
+              btn.disabled = false;
+              btn.textContent = lang === 'en' ? 'Try Again' : 'Intentar de Nuevo';
+            }
+            let err = container.querySelector('.form-error-msg');
+            if (!err) {
+              err = document.createElement('div');
+              err.className = 'form-error-msg';
+              err.style.cssText = 'color:#c0392b; font-size:13px; font-weight:600; margin-top:8px; padding:10px 14px; background:rgba(192,57,43,.06); border:1px solid rgba(192,57,43,.2); border-radius:6px;';
+              container.appendChild(err);
+            }
+            err.textContent = lang === 'en'
+              ? 'Your browser could not attach your files, so nothing was sent yet. Press Try Again to send your answers without the files, and bring the documents to your consultation. Or call 916-230-6381.'
+              : 'Su navegador no pudo adjuntar los archivos, así que todavía no se envió nada. Presione Intentar de Nuevo para enviar sus respuestas sin los archivos, y traiga los documentos a su consulta. O llame al 916-230-6381.';
             return;
           }
 

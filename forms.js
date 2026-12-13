@@ -1,46 +1,10 @@
 /* ═══════════════════════════════════════════════════════════════
    CHIGBU LAW — FORMS ENGINE v2.0
-   Multi-step intake forms, Spanish toggle, file upload, ticker
+   Multi-step intake forms, Spanish toggle, file upload
    ═══════════════════════════════════════════════════════════════ */
 
 (function () {
   'use strict';
-
-  /* ── Law Ticker ───────────────────────────────────────────────── */
-  const TICKER_ITEMS = [
-    "2026: CA minimum wage raised to $17.50/hr statewide — affects all employers",
-    "2026: Auto insurance minimums raised to $30K/$60K/$15K — new CA law effective Jan 1",
-    "2026: Expanded domestic violence restraining order protections now in effect",
-    "2026: DACA renewals currently accepted — processing time 8–12 months — file now",
-    "2026: New pay transparency requirements for CA employers with 15+ employees",
-    "2026: Updated AB 5 independent contractor rules — review your contractor agreements",
-    "2026: Federal bankruptcy exemptions updated — protect more assets in Chapter 7",
-    "2026: Enhanced child support enforcement — stronger penalties for non-compliance",
-    "2026: New CA immigration enforcement policies — know your rights",
-    "2026: Rideshare (Uber/Lyft) insurance requirements updated — new minimum coverage",
-  ];
-
-  function initTicker() {
-    const tickers = document.querySelectorAll('#law-ticker .ticker-track');
-    if (!tickers.length) return;
-
-    tickers.forEach(function (track) {
-      let idx = 0;
-      function showNext() {
-        track.style.opacity = '0';
-        track.style.transform = 'translateY(8px)';
-        setTimeout(function () {
-          track.textContent = TICKER_ITEMS[idx % TICKER_ITEMS.length];
-          track.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
-          track.style.opacity = '1';
-          track.style.transform = 'translateY(0)';
-          idx++;
-        }, 300);
-      }
-      showNext();
-      setInterval(showNext, 5000);
-    });
-  }
 
   /* ── Multi-Step Form Engine ───────────────────────────────────── */
   function initForms() {
@@ -485,12 +449,13 @@
         }
 
         function showFallback() {
-          // Build mailto as fallback
-          const body = Object.entries(formData).map(function (kv) { return kv[0] + ': ' + (Array.isArray(kv[1]) ? kv[1].join(', ') : kv[1]); }).join('\n');
-          const subject = encodeURIComponent('New Inquiry — ' + formId);
-          const bodyEnc = encodeURIComponent(body);
-          window.location.href = 'mailto:chigbulaw@sbcglobal.net?subject=' + subject + '&body=' + bodyEnc;
-          showSuccess();
+          // Never claim it was received when it was not.
+          container.innerHTML = '<div class="form-success">' +
+            '<h3>' + (lang === 'en' ? 'Not sent' : 'No se envió') + '</h3>' +
+            '<p>' + (lang === 'en'
+              ? 'We could not send your message. Please call <a href="tel:9162306381">916-230-6381</a> or email <a href="mailto:chigbulaw@sbcglobal.net">chigbulaw@sbcglobal.net</a>.'
+              : 'No pudimos enviar su mensaje. Llame al <a href="tel:9162306381">916-230-6381</a> o escriba a <a href="mailto:chigbulaw@sbcglobal.net">chigbulaw@sbcglobal.net</a>.') +
+            '</p></div>';
         }
 
         // Init
@@ -512,12 +477,10 @@
   /* ── Init ─────────────────────────────────────────────────────── */
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () {
-      initTicker();
       initForms();
       styleNavSocial();
     });
   } else {
-    initTicker();
     initForms();
     styleNavSocial();
   }

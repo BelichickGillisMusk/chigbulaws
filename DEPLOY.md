@@ -36,9 +36,10 @@ Use this only after Clifford has approved the wording. From a Mac signed in to t
 2. Make sure there is no catch-all line in `_redirects` (this repo has none).
 3. `npx wrangler login` (opens the browser; the account owner signs in).
 4. `npx wrangler pages project list` shows which project lists `chigbulaws.com` under its domains. Then `node scripts/build-site.mjs` (copies only the public files into `dist/`) and `npx wrangler pages deploy dist --project-name=<that project> --branch=<its production branch>`. Never upload the repo root: it would publish internal docs and the Squarespace export.
-   The live site has two posts that were never saved to GitHub (holiday parenting, Nov 22 2026, and Nigerian immigration, Oct 4 2026), and a newer back-to-school post (Sept 27 2026) than GitHub has. `build-site.mjs` copies those three from the live site into `dist/` so the upload keeps them, and stops if it can't. Save the live copies to `blog/` when you can, then take them off the list in the script.
+   This branch was rebuilt on Dec 13, 2026 from the copy that went live on Dec 12 (clean URLs, new navigation, privacy and terms pages, the Dec 12 wills and trusts page, all 13 posts). Every page and post is now in GitHub, so the upload rolls nothing back.
+   Someone else may publish from another copy again. Before each upload, compare `https://chigbulaws.com/sitemap.xml` with `sitemap.xml` here; if the live one has pages or newer dates that this repo lacks, stop and bring them in first.
    - If wrangler says the project is Git-connected and can't take direct uploads, stop: the domain's project builds from GitHub, and the fix is to set its production branch to `master` instead.
-5. Check live: `/forms.js` is JavaScript, `/estate-planning.html` and `/thank-you.html` load, and a made-up path shows the 404 page, not the homepage.
+5. Check live: `/forms.js` is JavaScript, `/estate-planning`, `/gifts-to-children` and `/thank-you` load, and a made-up path shows the 404 page, not the homepage.
 
 Rollback: the project's Deployments tab keeps the previous deployment; "Rollback to this deployment" restores it.
 

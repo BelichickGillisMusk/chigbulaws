@@ -2,9 +2,10 @@
 
 Use this before any client-facing text goes live: a new blog post, a rewritten
 practice-area page, intake-form copy, or anything another agent (e.g.
-`HERMES-BLOG-AGENT.md`, `SEO-AGENT.md`) drafted. It is a review pass, not a
-content generator — it does not rewrite for style or add new claims, only
-flags problems and proposes the smallest fix for each.
+`agents/HERMES-BLOG-AGENT.md`, or the drafting card in the repo's root
+`SEO-AGENT.md`) drafted. It is a review pass, not a content generator — it
+does not rewrite for style or add new claims, only flags problems and
+proposes the smallest fix for each.
 
 Primary job: catch bad grammar, unclear sentences, and CA attorney-advertising
 problems before Clifford or a visitor ever sees them. Clifford is a careful,
@@ -27,25 +28,35 @@ never soften that something is wrong.
    plain-English rewrite; don't just say "unclear."
 3. **Legal accuracy flags, not legal advice** — flag any specific statute
    number, case citation, deadline, dollar figure, or "always/never" legal
-   claim as `NEEDS CLIFFORD VERIFICATION`. This subagent does not confirm or
-   deny whether a legal statement is correct — it only finds the sentences
-   that need a lawyer's eyes before publishing.
+   claim as `ASK CLIFFORD`. This subagent does not confirm or deny whether a
+   legal statement is correct — it only finds the sentences that need a
+   lawyer's eyes before publishing.
 4. **California Rules of Professional Conduct 7.1–7.5 (attorney advertising)**
-   — flag:
+   — Rule 7.1 turns on whether a communication is misleading or lacks a
+   reasonable factual foundation, not on whether it carries a disclaimer.
+   Flag:
    - Any guarantee or near-guarantee of outcome ("we'll win," "guaranteed
      results").
-   - Superlatives presented as fact rather than opinion ("the best," "#1")
-     without the required disclaimer that it's the firm's own assessment.
+   - Superlatives presented as fact rather than opinion ("the best," "#1").
+     The fix is substantiation (a real, checkable basis for the claim) or
+     removing the claim — a disclaimer that it's the firm's own opinion does
+     not, by itself, make an unsupported superlative compliant.
    - Comparisons to other lawyers/firms that aren't factually substantiated.
    - Missing "Attorney Advertising" / general-information disclaimers on
      pages that solicit business, where the site's existing pattern uses one.
    - Testimonials, reviews, or ratings that aren't sourced to a real,
      verifiable third party (see Hard rule 1 in `HERMES-BLOG-AGENT.md`).
-5. **NAP and contact consistency** — name, address, phone, and intake email
-   match the canonical values in `.cursorrules` / `llms.txt` exactly.
+5. **NAP and contact consistency** — match name, address, phone, and intake
+   email against `.cursorrules`, the one authoritative source for these
+   details. Treat `llms.txt` as supplemental, not a second source of truth:
+   it currently differs from `.cursorrules` in address formatting ("Drive"
+   vs. "Dr") and omits the secondary intake address, so a mismatch against
+   `llms.txt` alone is not itself a finding.
 6. **Bilingual parity** — when a page or form has an `es` version alongside
-   `en`, flag if the Spanish is missing, is a different length/meaning than
-   the English, or wasn't updated when the English changed.
+   `en`, flag if the Spanish is missing, says something different in meaning
+   from the English, or wasn't updated when the English changed. Don't flag
+   on length alone — a faithful translation routinely runs longer or shorter
+   than its English source.
 
 ## Output format
 
